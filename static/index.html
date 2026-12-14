@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ollama AI Chatbot</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h2>🤖 AI Chatbot</h2>
+
+            <button id="new-chat-btn" onclick="newChat()">
+                + New Chat
+            </button>
+        </header>
+
+        <!-- Chat Area -->
+        <main class="chat-container">
+
+            <div id="chat-box" class="chat-box">
+
+                <!-- Welcome Message -->
+                <div class="welcome-message">
+                    <h1>How can I help you today?</h1>
+
+                    <p>
+                        Ask me anything. I'm your AI assistant.
+                    </p>
+
+                    <!-- Suggested Questions -->
+                    <div class="suggestions">
+
+                        <button onclick="sendSuggestion('What is Python?')">
+                            What is Python?
+                        </button>
+
+                        <button onclick="sendSuggestion('Explain FastAPI')">
+                            Explain FastAPI
+                        </button>
+
+                        <button onclick="sendSuggestion('What is Artificial Intelligence?')">
+                            What is Artificial Intelligence?
+                        </button>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-container">
+
+                <textarea
+                    id="user-input"
+                    placeholder="Ask anything..."
+                    rows="1"
+                ></textarea>
+
+                <button id="send-btn">
+                    Send ➤
+                </button>
+
+            </div>
+
+            <p class="footer-text">
+                Powered by Gemini · Local AI Chatbot
+            </p>
+
+        </main>
+
+    </div>
+
+    <!-- Markdown Library -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- HTML Sanitization Library -->
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- Chatbot JavaScript -->
+    <script src="/static/app.js"></script>
+
+    <script>
+        // Send suggested question
+        function sendSuggestion(question) {
+            document.getElementById("user-input").value = question;
+            sendMessage();
+        }
+    </script>
+
+</body>
+</html>
